@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX | Architectural Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --bg2: #edeae0;
+      --black: #1a1208;
+      --orange: #d94f00;
+      --darkred: #8b1a00;
+      --mid: #c4b89a;
+      --muted: #7a6f5e;
+      --light: #faf8f3;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    /* THEME PRESETS */
+    .theme-brutalist {
+      --bg: #f5f0e8; --bg2: #edeae0; --black: #1a1208; --orange: #d94f00; --darkred: #8b1a00; --mid: #c4b89a; --muted: #7a6f5e; --light: #faf8f3;
+    }
+    .theme-neonoir {
+      --bg: #121212; --bg2: #1e1e1e; --black: #f5f5f5; --orange: #e5a93b; --darkred: #d03e3e; --mid: #444444; --muted: #999999; --light: #1a1a1a;
+    }
+    .theme-swiss {
+      --bg: #ffffff; --bg2: #f2f2f2; --black: #000000; --orange: #ff002b; --darkred: #9e0018; --mid: #cccccc; --muted: #666666; --light: #fdfdfd;
+    }
+    .theme-cyber {
+      --bg: #090e14; --bg2: #0f172a; --black: #00f0ff; --orange: #00ff66; --darkred: #ff007f; --mid: #1e293b; --muted: #94a3b8; --light: #020617;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--black);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    @media (pointer: fine) {
+      .custom-cursor-active { cursor: none; }
+      .custom-cursor-active a, .custom-cursor-active button, .custom-cursor-active select, .custom-cursor-active .interactive-card { cursor: none; }
+    }
+
+    .cursor {
+      position: fixed; width: 12px; height: 12px; background: var(--orange); border-radius: 50%;
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, background 0.2s; display: none;
+    }
+    .cursor-ring {
+      position: fixed; width: 38px; height: 38px; border: 1.5px solid var(--orange); border-radius: 50%;
+      pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: all 0.1s ease-out, border-color 0.2s; display: none;
+    }
+    @media (pointer: fine) {
+      .custom-cursor-active .cursor, .custom-cursor-active .cursor-ring { display: block; }
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 3rem; background: rgba(245, 240, 232, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(196, 184, 154, 0.35);
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 0.1em; color: var(--black); }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+      text-decoration: none; position: relative; transition: color 0.2s;
+    }
+    .nav-links a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -4px; left: 0; background-color: var(--orange); transition: width 0.3s ease; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none !important; }
+    }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 4rem; background: var(--bg); border-right: 1px solid rgba(196, 184, 154, 0.35); }
+    .hero-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.25em; color: var(--orange); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+    .hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--orange); }
+    .hero-title { font-family: var(--font-display); font-size: clamp(4rem, 8.5vw, 8.5rem); line-height: 0.9; letter-spacing: -0.01em; color: var(--black); margin-bottom: 2rem; text-transform: uppercase; }
+    .hero-title span { color: var(--orange); display: block; }
+    .hero-title em { color: var(--darkred); font-style: normal; display: block; }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 440px; margin-bottom: 3rem; font-weight: 300; }
+    .hero-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary { background: var(--orange); color: #fff; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1.1rem 2.2rem; border: 1px solid var(--orange); font-weight: 700; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; z-index: 1; }
+    .btn-primary::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--darkred); transform: scaleX(0); transform-origin: right; transition: transform 0.4s ease; z-index: -1; }
+    .btn-primary:hover::before { transform: scaleX(1); transform-origin: left; }
+    .btn-ghost { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; display: flex; align-items: center; gap: 0.6rem; background: none; border: none; padding: 0.5rem 1rem; transition: all 0.2s; }
+    .btn-ghost:hover { color: var(--orange); transform: translateX(4px); }
+
+    .hero-right { background: var(--bg2); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .hero-grid-lines { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(217, 79, 0, 0.05) 80px), repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(217, 79, 0, 0.05) 80px); }
+    .hero-badge { position: absolute; top: 3rem; right: 3rem; background: var(--darkred); color: #fff; font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.1em; padding: 0.8rem 1.4rem; line-height: 1.3; text-align: center; z-index: 10; }
+
+    .ticker { background: var(--orange); padding: 0.8rem 0; overflow: hidden; white-space: nowrap; border-top: 1px solid var(--darkred); border-bottom: 1px solid var(--darkred); }
+    .ticker-inner { display: inline-flex; animation: tick 24s linear infinite; }
+    .ticker-item { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.15em; color: #fff; padding: 0 3rem; display: flex; align-items: center; gap: 1.5rem; }
+    .ticker-sep { color: rgba(255, 255, 255, 0.4); font-size: 0.9rem; }
+    @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .section { padding: 8rem 4rem; }
+    @media (max-width: 768px) { .section { padding: 4rem 2rem; } }
+    .section-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.3em; color: var(--orange); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--orange); }
+
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: center; background: var(--light); border-bottom: 1px solid rgba(196, 184, 154, 0.35); }
+    @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 4rem; } }
+    .about-big { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5.5rem); line-height: 1; color: var(--black); margin-bottom: 2rem; text-transform: uppercase; }
+    .about-big em { color: var(--orange); font-style: normal; }
+    .about-body { font-size: 1.05rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; }
+    .stat-row { display: flex; gap: 4rem; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--mid); flex-wrap: wrap; }
+    .stat-num { font-family: var(--font-display); font-size: 4rem; color: var(--orange); line-height: 1; }
+    .stat-lbl { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-top: 0.5rem; }
+    .about-img-box { width: 100%; aspect-ratio: 3/4; background: var(--bg2); position: relative; overflow: hidden; border: 1px solid var(--mid); display: flex; align-items: center; justify-content: center; }
+    .about-accent { position: absolute; top: -1.2rem; right: -1.2rem; background: var(--darkred); color: #fff; font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.1em; padding: 0.8rem 1.2rem; text-align: center; transform: rotate(3deg); }
+
+    .services-section { background: var(--bg); border-bottom: 1px solid rgba(196, 184, 154, 0.35); }
+    .services-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5rem; flex-wrap: wrap; gap: 2rem; }
+    .services-title { font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5.5rem); color: var(--black); line-height: 1; text-transform: uppercase; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .svc-card { background: var(--bg2); padding: 3rem 2.5rem; border: 1px solid var(--mid); transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; }
+    .svc-card:hover { background: var(--light); border-color: var(--orange); transform: translateY(-5px); }
+    .svc-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--orange); letter-spacing: 0.15em; margin-bottom: 2rem; }
+    .svc-name { font-family: var(--font-display); font-size: 2rem; color: var(--black); letter-spacing: 0.05em; margin-bottom: 1rem; line-height: 1.1; text-transform: uppercase; }
+    .svc-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+    .svc-arrow { margin-top: 2rem; font-size: 1.4rem; color: var(--orange); display: block; transition: transform 0.25s; }
+    .svc-card:hover .svc-arrow { transform: translate(6px, -6px); }
+
+    .projects-section { background: var(--light); }
+    .proj-head { margin-bottom: 4rem; }
+    .proj-title { font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5.5rem); color: var(--black); line-height: 1; text-transform: uppercase; }
+    .click-hint { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted); margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .click-hint::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--muted); }
+    .proj-grid { display: grid; grid-template-columns: 1.8fr 1fr; grid-template-rows: 320px 320px; gap: 1.5rem; }
+    @media (max-width: 900px) {
+      .proj-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .proj-item { height: 350px !important; }
+    }
+    .proj-item { background: var(--bg2); position: relative; overflow: hidden; border: 1px solid var(--mid); }
+    .proj-item:first-child { grid-row: span 2; }
+    .proj-inner { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .proj-item:hover .proj-inner { transform: scale(1.03); }
+    .proj-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26, 18, 8, 0.9) 0%, rgba(26, 18, 8, 0.2) 60%, transparent 100%); opacity: 0.85; transition: opacity 0.3s; }
+    .proj-item:hover .proj-overlay { opacity: 0.95; }
+    .proj-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem; z-index: 2; }
+    .proj-cat { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; margin-bottom: 0.4rem; }
+    .proj-name { font-family: var(--font-display); font-size: 2rem; color: #fff; letter-spacing: 0.05em; line-height: 1; text-transform: uppercase; }
+    .proj-year { font-family: var(--font-mono); font-size: 0.6rem; color: rgba(255, 255, 255, 0.6); letter-spacing: 0.15em; margin-top: 0.5rem; }
+    .proj-geo { position: absolute; top: 1.5rem; right: 1.5rem; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.7); text-transform: uppercase; z-index: 2; background: rgba(0, 0, 0, 0.2); padding: 0.3rem 0.6rem; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .proj-expand { position: absolute; top: 1.5rem; left: 1.5rem; background: var(--orange); color: #fff; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; padding: 0.4rem 0.8rem; opacity: 0; transform: translateY(-10px); transition: all 0.3s ease; z-index: 3; }
+    .proj-item:hover .proj-expand { opacity: 1; transform: none; }
+
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(18, 12, 6, 0.96); z-index: 999; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(10px); }
+    .lightbox.open { display: flex; opacity: 1; }
+    .lb-inner { background: var(--bg); max-width: 950px; width: 90%; position: relative; overflow: hidden; max-height: 90vh; overflow-y: auto; border: 1px solid var(--orange); transform: translateY(20px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .lightbox.open .lb-inner { transform: translateY(0); }
+    .lb-img { width: 100%; padding: 4rem 2rem; background: var(--bg2); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--mid); }
+    .lb-body { padding: 3rem; }
+    .lb-cat { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .lb-title { font-family: var(--font-display); font-size: 3.5rem; color: var(--black); letter-spacing: 0.05em; line-height: 1; margin-bottom: 1rem; text-transform: uppercase; }
+    .lb-meta { display: flex; gap: 3rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--mid); flex-wrap: wrap; }
+    .lb-meta-item { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+    .lb-meta-item span { display: block; color: var(--orange); margin-bottom: 0.3rem; }
+    .lb-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+    .lb-close { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--darkred); color: #fff; border: none; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.1em; padding: 0.6rem 1.2rem; cursor: pointer; z-index: 10; transition: background 0.2s; }
+    .lb-close:hover { background: var(--orange); }
+    .lb-nav { display: flex; gap: 1rem; margin-top: 2rem; }
+    .lb-nav-btn { background: var(--bg2); border: 1px solid var(--mid); color: var(--black); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; padding: 0.7rem 1.4rem; cursor: pointer; transition: all 0.2s; }
+    .lb-nav-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    .process-section { background: var(--bg); border-top: 1px solid rgba(196, 184, 154, 0.35); border-bottom: 1px solid rgba(196, 184, 154, 0.35); }
+    .process-inner { display: grid; grid-template-columns: 1fr 1.8fr; gap: 6rem; align-items: start; }
+    @media (max-width: 900px) { .process-inner { grid-template-columns: 1fr; gap: 4rem; } }
+    .process-aside { position: sticky; top: 8rem; }
+    .process-big { font-family: var(--font-display); font-size: clamp(3rem, 4.5vw, 4.5rem); color: var(--black); line-height: 1; margin-bottom: 2rem; text-transform: uppercase; }
+    .steps { display: flex; flex-direction: column; }
+    .step { padding: 2.5rem 0; border-bottom: 1px solid var(--mid); display: grid; grid-template-columns: 5rem 1fr; gap: 2rem; transition: transform 0.3s; }
+    .step:hover { transform: translateX(10px); }
+    .step-num { font-family: var(--font-display); font-size: 3.5rem; color: var(--mid); line-height: 1; transition: color 0.3s; }
+    .step:hover .step-num { color: var(--orange); }
+    .step-title { font-size: 1.2rem; font-weight: 500; color: var(--black); margin-bottom: 0.6rem; }
+    .step-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+    .contact-section { background: var(--bg2); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; }
+    @media (max-width: 900px) { .contact-inner { grid-template-columns: 1fr; gap: 4rem; } }
+    .contact-big { font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5.5rem); color: var(--black); line-height: 1; margin-bottom: 1.5rem; text-transform: uppercase; }
+    .contact-big em { color: var(--orange); font-style: normal; display: block; }
+    .contact-body { font-size: 1.05rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 3rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .contact-line { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); display: flex; gap: 1.5rem; }
+    .contact-line b { color: var(--orange); min-width: 5rem; font-weight: 400; }
+
+    .field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .field label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+    .field input, .field textarea, .field select { background: var(--bg); border: 1px solid var(--mid); color: var(--black); font-family: var(--font-body); font-size: 0.95rem; padding: 1rem 1.2rem; outline: none; transition: border-color 0.2s; font-weight: 300; width: 100%; }
+    .field input:focus, .field textarea:focus { border-color: var(--orange); }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .submit-btn { background: var(--orange); color: #fff; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1.1rem 2.2rem; border: none; font-weight: 700; cursor: pointer; transition: background 0.2s; display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem; }
+    .submit-btn:hover { background: var(--darkred); }
+
+    footer { background: #0d0904; padding: 4rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; border-top: 2px solid var(--orange); }
+    .foot-logo { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 0.15em; color: #fff; }
+    .foot-logo span { color: var(--orange); }
+    .foot-copy { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.4); }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.4); text-decoration: none; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--orange); }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body class="custom-cursor-active theme-swiss">
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <nav>
+    <div class="nav-logo" id="headerLogo">VORT<span>E</span>X</div>
+    <ul class="nav-links">
+      <li><a href="#about" class="interactive-card">About</a></li>
+      <li><a href="#services" class="interactive-card">Services</a></li>
+      <li><a href="#projects" class="interactive-card">Work</a></li>
+      <li><a href="#contact" class="interactive-card">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag" id="tagline">Est. 2009 — Dhaka / Dubai / London</div>
+      <h1 class="hero-title" id="heroTitle">WE<span>BUILD</span><em>FUTURES</em></h1>
+      <p class="hero-sub" id="heroSubtitle">Vortex Architecture redefines the built environment through bold geometry, radical materials, and spaces that provoke the human senses.</p>
+      <div class="hero-cta">
+        <button class="btn-primary interactive-card" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Our Work</button>
+        <button class="btn-ghost interactive-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">↘ Start a Project</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-grid-lines"></div>
+      <svg class="blueprint-svg" viewBox="0 0 380 480" width="300" style="opacity:.85;position:relative;z-index:1" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="170" width="240" height="290" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+        <rect x="90" y="190" width="200" height="250" fill="var(--bg)"/>
+        <rect x="110" y="210" width="50" height="60" fill="var(--orange)" opacity=".7"/>
+        <rect x="170" y="210" width="50" height="60" fill="var(--darkred)" opacity=".4"/>
+        <rect x="230" y="210" width="40" height="60" fill="var(--orange)" opacity=".25"/>
+        <rect x="110" y="290" width="50" height="60" fill="var(--orange)" opacity=".3"/>
+        <rect x="170" y="290" width="50" height="60" fill="var(--darkred)" opacity=".6"/>
+        <rect x="230" y="290" width="40" height="60" fill="var(--orange)" opacity=".45"/>
+        <polygon points="70,170 190,40 310,170" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+        <polygon points="130,170 190,90 250,170" fill="var(--orange)" opacity=".2"/>
+        <line x1="10" y1="458" x2="370" y2="458" stroke="var(--mid)" stroke-width="1"/>
+      </svg>
+      <div class="hero-badge" id="heroBadge">DHAKA<br>BASED</div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Residential</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Commercial</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Urban Design</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Interior Architecture</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Sustainable Build</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Master Planning</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Facade Engineering</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Residential</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Commercial</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Urban Design</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Interior Architecture</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Sustainable Build</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Master Planning</span><span class="ticker-sep">✦</span>
+      <span class="ticker-item">Facade Engineering</span><span class="ticker-sep">✦</span>
+    </div>
+  </div>
+
+  <section class="section about" id="about">
+    <div class="reveal">
+      <div class="section-label">About the Firm</div>
+      <h2 class="about-big">WHERE FORM<br>MEETS <em>FORCE</em></h2>
+      <p class="about-body">Vortex Architecture is a boundary-breaking design practice founded on the belief that buildings should move people — emotionally, physically, and intellectually. From the dense skyline of Dhaka to waterfront developments in Dubai, we craft structures that command attention and earn enduring respect.</p>
+      <p class="about-body">Every project begins with a singular question: what should this building make people feel? That answer drives every line, every material, every structural decision.</p>
+      <div class="stat-row">
+        <div><div class="stat-num">180+</div><div class="stat-lbl">Projects Built</div></div>
+        <div><div class="stat-num">15</div><div class="stat-lbl">Countries</div></div>
+        <div><div class="stat-num">32</div><div class="stat-lbl">Awards Won</div></div>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative">
+      <div class="about-img-box">
+        <svg class="blueprint-svg" viewBox="0 0 300 400" style="width:75%;opacity:.85" xmlns="http://www.w3.org/2000/svg">
+          <rect x="50" y="100" width="200" height="280" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+          <rect x="70" y="120" width="70" height="90" fill="var(--bg)"/>
+          <rect x="160" y="120" width="70" height="90" fill="var(--bg)"/>
+          <rect x="78" y="128" width="54" height="74" fill="var(--orange)" opacity=".55"/>
+          <rect x="168" y="128" width="54" height="74" fill="var(--darkred)" opacity=".35"/>
+          <polygon points="50,100 150,20 250,100" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="about-accent">AWARD WINNING</div>
+    </div>
+  </section>
+
+  <section class="section services-section" id="services">
+    <div class="services-head reveal">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="services-title">OUR<br>SERVICES</h2>
+      </div>
+      <p style="font-size:1rem;color:var(--muted);max-width:320px;line-height:1.7;font-weight:300">Full-spectrum design from first sketch to final handover — no shortcuts.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="svc-card interactive-card">
+        <div class="svc-num">01</div>
+        <div>
+          <h3 class="svc-name">Architectural Design</h3>
+          <p class="svc-desc">Full-spectrum design from schematic through construction documents. We shape space with precision and vision.</p>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </div>
+      <div class="svc-card interactive-card">
+        <div class="svc-num">02</div>
+        <div>
+          <h3 class="svc-name">Urban Planning</h3>
+          <p class="svc-desc">Master plans, mixed-use developments, and public realm strategies that reactivate neighborhoods at scale.</p>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </div>
+      <div class="svc-card interactive-card">
+        <div class="svc-num">03</div>
+        <div>
+          <h3 class="svc-name">Interior Architecture</h3>
+          <p class="svc-desc">Seamlessly integrated interiors that extend the architectural language inward — no disconnect, all immersion.</p>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section projects-section" id="projects">
+    <div class="proj-head reveal">
+      <div class="section-label">Selected Work</div>
+      <h2 class="proj-title">PROJECTS THAT SPEAK</h2>
+      <p class="click-hint">Click any project to view architectural blueprint specification</p>
+    </div>
+    <div class="proj-grid reveal" id="projectsGrid">
+      <!-- Generated items -->
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lb-inner">
+      <button class="lb-close" onclick="closeLightbox()">CLOSE ✕</button>
+      <div class="lb-img" id="lbImg"></div>
+      <div class="lb-body">
+        <div class="lb-cat" id="lbCat"></div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-meta">
+          <div class="lb-meta-item"><span>Location</span><span id="lbLoc"></span></div>
+          <div class="lb-meta-item"><span>Year</span><span id="lbYear"></span></div>
+          <div class="lb-meta-item"><span>Type</span><span id="lbType"></span></div>
+        </div>
+        <div class="lb-desc" id="lbDesc"></div>
+        <div class="lb-nav">
+          <button class="lb-nav-btn interactive-card" onclick="prevProject()">← Previous Project</button>
+          <button class="lb-nav-btn interactive-card" onclick="nextProject()">Next Project →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section process-section" id="process">
+    <div class="process-inner reveal">
+      <div class="process-aside">
+        <div class="section-label">How We Work</div>
+        <h2 class="process-big">OUR DESIGN PROCESS</h2>
+        <p style="font-size:1rem;color:var(--muted);line-height:1.7;font-weight:300">Six structured stages from first conversation to final structural handover.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3 class="step-title">Discovery & Brief</h3>
+            <p class="step-desc">We begin by listening. Deep conversations about vision, structural programmatic needs, site environmental constraints, and high ambitions form the bedrock.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3 class="step-title">Concept Development</h3>
+            <p class="step-desc">Raw ideas translated into spatial master concepts. We explore multiple directions with physical sketches, geometric models, and early 3D studies.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3 class="step-title">Design Refinement</h3>
+            <p class="step-desc">The chosen direction is fully articulated in detail — mechanical, structural engineering, passive environmental flows, and materials coordinated perfectly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="contact-inner reveal">
+      <div>
+        <div class="section-label">Get in Touch</div>
+        <h2 class="contact-big">LET'S BUILD<em>TOGETHER</em></h2>
+        <p class="contact-body">Have a complex program, bold project site, or unique architectural objective? Let's connect.</p>
+        <div class="contact-details">
+          <div class="contact-line"><b>Email</b><span>hello@vortexarch.com</span></div>
+          <div class="contact-line"><b>Phone</b><span>+880 2 9876 5432</span></div>
+          <div class="contact-line"><b>Studio</b><span>Gulshan-1, Dhaka 1212, BD</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="form-row">
+          <div class="field"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+          <div class="field"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" placeholder="email@domain.com"></div>
+        <div class="field"><label>Tell Us About Your Project</label><textarea placeholder="Describe program requirements..."></textarea></div>
+        <button type="button" class="submit-btn" onclick="alert('Sent!')">Send Brief Enquiry <span>↗</span></button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-logo" id="footerLogo">VORT<span>E</span>X</div>
+    <div class="foot-copy">© 2026 VORTEX Architecture. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const projects = [{"cat":"Commercial Tower","title":"Helix Corporate Centre","loc":"Dhaka, Bangladesh","year":"2023","type":"42-Floor Office Tower","desc":"A landmark 42-floor corporate tower redefining the Dhaka skyline. The structural helical facade geometry reduces solar heating load by 38% while creating a dynamic building language visible from across the city.","svg":"<svg viewBox=\"0 0 500 320\" width=\"100%\" class=\"blueprint-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n                <rect x=\"100\" y=\"10\" width=\"300\" height=\"300\" fill=\"var(--bg2)\" stroke=\"var(--mid)\" stroke-width=\"1.5\"/>\n                <rect x=\"120\" y=\"30\" width=\"260\" height=\"260\" fill=\"var(--bg)\" stroke=\"var(--mid)\"/>\n                <rect x=\"140\" y=\"50\" width=\"90\" height=\"80\" fill=\"var(--orange)\" opacity=\".6\"/>\n                <rect x=\"250\" y=\"50\" width=\"90\" height=\"80\" fill=\"var(--darkred)\" opacity=\".35\"/>\n                <rect x=\"140\" y=\"150\" width=\"90\" height=\"80\" fill=\"var(--darkred)\" opacity=\".5\"/>\n                <rect x=\"250\" y=\"150\" width=\"90\" height=\"80\" fill=\"var(--orange)\" opacity=\".6\"/>\n                <line x1=\"120\" y1=\"130\" x2=\"380\" y2=\"130\" stroke=\"var(--mid)\" stroke-dasharray=\"4\"/>\n                <line x1=\"120\" y1=\"210\" x2=\"380\" y2=\"210\" stroke=\"var(--mid)\" stroke-dasharray=\"4\"/>\n                <polygon points=\"100,10 250,0 400,10\" fill=\"var(--bg2)\" stroke=\"var(--mid)\"/>\n              </svg>"},{"cat":"Residential","title":"Oasis Residences","loc":"Dubai, UAE","year":"2022","type":"Luxury Residential Program","desc":"A complex 180-unit luxury residential development utilizing the concepts of traditional regional courtyard environments. Microclimate optimization drops ambient thermal thresholds by 6°C using natural wind towers and waterways.","svg":"<svg viewBox=\"0 0 500 320\" width=\"100%\" class=\"blueprint-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n                <rect x=\"20\" y=\"60\" width=\"460\" height=\"240\" fill=\"var(--bg2)\" stroke=\"var(--mid)\" stroke-width=\"1.5\"/>\n                <rect x=\"40\" y=\"30\" width=\"100\" height=\"270\" fill=\"var(--bg)\" stroke=\"var(--mid)\"/>\n                <rect x=\"55\" y=\"50\" width=\"70\" height=\"60\" fill=\"var(--orange)\" opacity=\".55\"/>\n                <rect x=\"55\" y=\"130\" width=\"70\" height=\"60\" fill=\"var(--darkred)\" opacity=\".45\"/>\n                <rect x=\"200\" y=\"80\" width=\"240\" height=\"180\" fill=\"var(--mid)\" opacity=\".2\"/>\n                <rect x=\"215\" y=\"95\" width=\"80\" height=\"110\" fill=\"var(--orange)\" opacity=\".4\"/>\n                <rect x=\"310\" y=\"95\" width=\"80\" height=\"110\" fill=\"var(--darkred)\" opacity=\".3\"/>\n                <circle cx=\"215\" cy=\"240\" r=\"15\" fill=\"var(--orange)\" opacity=\".5\"/>\n                <line x1=\"40\" y1=\"150\" x2=\"480\" y2=\"150\" stroke=\"var(--mid)\" stroke-dasharray=\"5\"/>\n              </svg>"},{"cat":"Cultural Venue","title":"Axis Cultural Pavilion","loc":"London, UK","year":"2024","type":"Public Cultural Centre","desc":"A bold, cantilevered civic cultural pavilion creating a brand new community transition link in East London. Program houses modular galleries, interactive workshop spaces, and community amphitheaters under a dynamic angular roof structure.","svg":"<svg viewBox=\"0 0 500 320\" width=\"100%\" class=\"blueprint-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n                <rect x=\"0\" y=\"120\" width=\"500\" height=\"180\" fill=\"var(--bg2)\" stroke=\"var(--mid)\" stroke-width=\"1.5\"/>\n                <rect x=\"70\" y=\"40\" width=\"360\" height=\"260\" fill=\"var(--bg)\" stroke=\"var(--mid)\"/>\n                <rect x=\"95\" y=\"60\" width=\"90\" height=\"120\" fill=\"var(--darkred)\" opacity=\".45\"/>\n                <rect x=\"205\" y=\"60\" width=\"110\" height=\"120\" fill=\"var(--orange)\" opacity=\".6\"/>\n                <rect x=\"335\" y=\"60\" width=\"80\" height=\"120\" fill=\"var(--darkred)\" opacity=\".35\"/>\n                <rect x=\"180\" y=\"190\" width=\"140\" height=\"90\" fill=\"var(--mid)\" opacity=\".3\"/>\n                <line x1=\"0\" y1=\"120\" x2=\"500\" y2=\"40\" stroke=\"var(--orange)\" stroke-width=\"2\"/>\n              </svg>"}];
+    let currentProjectIndex = 0;
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = '';
+      projects.forEach((proj, idx) => {
+        const item = document.createElement('div');
+        item.className = 'proj-item interactive-card';
+        item.setAttribute('onclick', 'openLightbox(' + idx + ')');
+        let svgBox = idx === 0 ? `
+            <svg viewBox="0 0 500 600" style="width:80%;height:80%;opacity:.7" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="100" y="80" width="300" height="500" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+              <rect x="120" y="100" width="260" height="460" fill="var(--bg)"/>
+              <rect x="140" y="130" width="90" height="100" fill="var(--orange)" opacity=".6"/>
+              <rect x="250" y="130" width="90" height="100" fill="var(--darkred)" opacity=".3"/>
+              <rect x="140" y="260" width="90" height="100" fill="var(--darkred)" opacity=".4"/>
+              <rect x="250" y="260" width="90" height="100" fill="var(--orange)" opacity=".65"/>
+              <polygon points="100,80 250,10 400,80" fill="var(--mid)" opacity=".3"/>
+            </svg>` : idx === 1 ? `
+            <svg viewBox="0 0 400 280" style="width:90%;opacity:.75" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="60" width="360" height="200" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+              <rect x="50" y="70" width="60" height="160" fill="var(--bg)"/>
+              <rect x="55" y="80" width="50" height="40" fill="var(--orange)" opacity=".5"/>
+              <rect x="180" y="90" width="180" height="100" fill="var(--bg2)"/>
+              <rect x="195" y="105" width="50" height="70" fill="var(--orange)" opacity=".4"/>
+            </svg>` : `
+            <svg viewBox="0 0 400 280" style="width:90%;opacity:.75" class="blueprint-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="100" width="400" height="160" fill="var(--bg2)" stroke="var(--mid)" stroke-width="1"/>
+              <rect x="60" y="50" width="280" height="180" fill="var(--bg)"/>
+              <rect x="165" y="70" width="90" height="100" fill="var(--orange)" opacity=".55"/>
+            </svg>`;
+        
+        item.innerHTML = `
+          <div class="proj-inner">
+            <div style="width:100%;height:100%;background:var(--bg2);display:flex;align-items:center;justify-content:center">${svgBox}</div>
+            <div class="proj-overlay"></div>
+            <div class="proj-geo">${proj.loc}</div>
+            <div class="proj-expand">EXPAND BLUEPRINT ↗</div>
+            <div class="proj-info">
+              <div class="proj-cat">${proj.cat}</div>
+              <div class="proj-name">${proj.title}</div>
+              <div class="proj-year">${proj.year} — ${proj.type}</div>
+            </div>
+          </div>`;
+        grid.appendChild(item);
+      });
+      bindCursorHoverEvents();
+    }
+
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    const cur = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px'; });
+    (function animateCursor() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateCursor); })();
+
+    function bindCursorHoverEvents() {
+      document.querySelectorAll('.interactive-card, button, a, select, input, textarea').forEach(el => {
+        el.addEventListener('mouseenter', () => { cur.style.width = '24px'; cur.style.height = '24px'; ring.style.width = '56px'; ring.style.height = '56px'; });
+        el.addEventListener('mouseleave', () => { cur.style.width = '12px'; cur.style.height = '12px'; ring.style.width = '38px'; ring.style.height = '38px'; });
+      });
+    }
+
+    function openLightbox(idx) { currentProjectIndex = idx; renderLightbox(); document.getElementById('lightbox').classList.add('open'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    function renderLightbox() {
+      const p = projects[currentProjectIndex];
+      document.getElementById('lbCat').textContent = p.cat;
+      document.getElementById('lbTitle').textContent = p.title;
+      document.getElementById('lbLoc').textContent = p.loc;
+      document.getElementById('lbYear').textContent = p.year;
+      document.getElementById('lbType').textContent = p.type;
+      document.getElementById('lbDesc').textContent = p.desc;
+      document.getElementById('lbImg').innerHTML = p.svg;
+    }
+    function nextProject() { currentProjectIndex = (currentProjectIndex + 1) % projects.length; renderLightbox(); }
+    function prevProject() { currentProjectIndex = (currentProjectIndex - 1 + projects.length) % projects.length; renderLightbox(); }
+    document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
+
+    const revealObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.08 });
+    window.onload = function() { renderProjectsGrid(); document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el)); };
+  </script>
+</body>
+</html>
